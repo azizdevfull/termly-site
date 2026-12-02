@@ -75,34 +75,34 @@ const year = new Date().getFullYear();
       <section class="relative">
         <div class="grid-bg pointer-events-none absolute inset-0" />
         <div class="pointer-events-none absolute -top-48 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-brand/15 blur-[120px]" />
-        <div class="relative mx-auto max-w-6xl px-4 pt-16 pb-12 text-center sm:px-6 sm:pt-24">
+        <div class="relative mx-auto max-w-6xl px-4 pt-12 pb-10 text-center sm:px-6 sm:pt-24 sm:pb-12">
           <span class="inline-flex items-center gap-2 rounded-full border border-line bg-panel/80 px-3 py-1 text-xs text-muted">
             <span class="size-1.5 rounded-full bg-ok" /> {{ t.hero.badge }}
           </span>
-          <h1 class="mx-auto mt-6 max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+          <h1 class="mx-auto mt-6 max-w-3xl text-[2.15rem] leading-tight font-semibold tracking-tight text-balance sm:text-6xl">
             {{ t.hero.title1 }}<br />
             <span class="bg-gradient-to-r from-brand to-brand-2 bg-clip-text text-transparent">{{ t.hero.title2 }}</span>
           </h1>
           <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-pretty text-muted sm:text-lg">{{ t.hero.lead }}</p>
-          <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a :href="primaryUrl" class="flex items-center gap-2 rounded-xl bg-brand px-5 py-3 font-medium text-white shadow-lg shadow-brand/25 transition hover:bg-brand/90">
+          <div class="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+            <a :href="primaryUrl" class="flex items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 font-medium text-white shadow-lg shadow-brand/25 transition hover:bg-brand/90">
               <Apple v-if="os === 'mac'" class="size-5" />
               <Monitor v-else class="size-5" />
               {{ downloadLabel }}
             </a>
-            <a :href="links.repo" class="rounded-xl border border-line px-5 py-3 font-medium text-[#dcd9d2] transition hover:border-muted/60 hover:text-white">{{ t.hero.github }}</a>
+            <a :href="links.repo" class="rounded-xl border border-line px-5 text-center py-3 font-medium text-[#dcd9d2] transition hover:border-muted/60 hover:text-white">{{ t.hero.github }}</a>
           </div>
           <p class="mt-3 text-xs text-muted">
             <a href="#install" class="underline decoration-line underline-offset-4 hover:text-white">{{ t.hero.other }}</a>
           </p>
-          <div class="mx-auto mt-8 max-w-2xl">
+          <div class="mx-auto mt-8 max-w-3xl">
             <p class="mb-2 text-xs text-muted">{{ t.hero.orInstall }}</p>
             <CopyBox v-if="os === 'mac'" :text="cmd.mac" />
             <CopyBox v-else :text="cmd.win" prompt="PS>" />
           </div>
 
           <!-- Approval mockup -->
-          <div class="mx-auto mt-14 max-w-4xl overflow-hidden rounded-2xl border border-line bg-panel text-left shadow-2xl shadow-black/50">
+          <div class="mx-auto mt-10 max-w-4xl overflow-hidden sm:mt-14 rounded-2xl border border-line bg-panel text-left shadow-2xl shadow-black/50">
             <div class="flex items-center gap-2 border-b border-line bg-panel-2 px-4 py-2.5">
               <span class="size-3 rounded-full bg-[#ff5f57]" /><span class="size-3 rounded-full bg-[#febc2e]" /><span class="size-3 rounded-full bg-[#28c840]" />
               <span class="ml-3 text-xs text-muted">Termly — web-prod</span>
@@ -139,23 +139,23 @@ const year = new Date().getFullYear();
             </div>
           </div>
 
-          <dl class="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
+          <dl class="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
             <div v-for="s in t.stats" :key="s.label" class="rounded-xl border border-line bg-panel/60 px-4 py-3">
               <dt class="text-xs text-muted">{{ s.label }}</dt>
-              <dd class="mt-0.5 truncate text-xl font-semibold">{{ s.value }}</dd>
+              <dd class="mt-0.5 text-lg font-semibold whitespace-nowrap sm:text-xl">{{ s.value }}</dd>
             </div>
           </dl>
         </div>
       </section>
 
       <!-- How it works -->
-      <section id="how" class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+      <section id="how" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
         <div class="mx-auto max-w-2xl text-center">
-          <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{{ t.how.title }}</h2>
+          <h2 class="text-[1.75rem] leading-tight font-semibold tracking-tight text-balance sm:text-4xl">{{ t.how.title }}</h2>
           <p class="mt-3 text-muted">{{ t.how.lead }}</p>
         </div>
-        <ol class="mt-12 grid gap-4 md:grid-cols-3">
-          <li v-for="(s, i) in t.how.steps" :key="s.title" class="rounded-2xl border border-line bg-panel p-6">
+        <ol class="mt-8 grid gap-3 sm:mt-12 sm:gap-4 md:grid-cols-3">
+          <li v-for="(s, i) in t.how.steps" :key="s.title" class="rounded-2xl border border-line bg-panel p-5 sm:p-6">
             <span class="flex size-9 items-center justify-center rounded-full border border-brand/40 bg-brand/10 font-mono text-sm text-brand">{{ i + 1 }}</span>
             <h3 class="mt-4 font-semibold">{{ s.title }}</h3>
             <p class="mt-2 text-sm leading-relaxed text-muted">{{ s.text }}</p>
@@ -166,16 +166,16 @@ const year = new Date().getFullYear();
       <!-- Safety -->
       <section id="safety" class="relative border-y border-line bg-panel/40">
         <div class="pointer-events-none absolute top-1/4 -left-40 size-[420px] rounded-full bg-brand/8 blur-[120px]" />
-        <div class="relative mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <div class="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <div class="mx-auto max-w-3xl text-center">
             <span class="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-3 py-1 text-xs font-medium text-brand-2">
               <ShieldCheck class="size-3.5" /> {{ t.safety.eyebrow }}
             </span>
-            <h2 class="mt-5 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{{ t.safety.title }}</h2>
+            <h2 class="mt-5 text-[1.75rem] leading-tight font-semibold tracking-tight text-balance sm:text-4xl">{{ t.safety.title }}</h2>
             <p class="mt-4 text-muted">{{ t.safety.lead }}</p>
           </div>
-          <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <article v-for="f in t.safety.items" :key="f.title" class="rounded-2xl border border-line bg-panel p-6 transition hover:border-brand/40">
+          <div class="mt-8 grid gap-3 sm:mt-12 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <article v-for="f in t.safety.items" :key="f.title" class="rounded-2xl border border-line bg-panel p-5 transition hover:border-brand/40 sm:p-6">
               <span class="flex size-10 items-center justify-center rounded-xl bg-brand/12 text-brand">
                 <component :is="icons[f.icon as keyof typeof icons]" class="size-5" />
               </span>
@@ -183,16 +183,16 @@ const year = new Date().getFullYear();
               <p class="mt-2 text-sm leading-relaxed text-muted">{{ f.text }}</p>
             </article>
           </div>
-          <div class="mt-6 grid items-center gap-8 rounded-2xl border border-line bg-panel p-6 lg:grid-cols-2">
+          <div class="mt-4 grid items-center gap-6 rounded-2xl border border-line bg-panel p-5 sm:mt-6 sm:gap-8 sm:p-6 lg:grid-cols-2">
             <div>
               <h3 class="font-semibold">{{ t.safety.rulesTitle }}</h3>
               <p class="mt-2 text-sm leading-relaxed text-muted">{{ t.safety.rulesText }}</p>
             </div>
             <ul class="space-y-2 font-mono text-[12.5px]">
-              <li v-for="r in t.safety.rules" :key="r.pattern" class="flex flex-wrap items-center gap-3 rounded-lg border border-line bg-bg px-3 py-2">
+              <li v-for="r in t.safety.rules" :key="r.pattern" class="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 rounded-lg border border-line bg-bg px-3 py-2 sm:grid-cols-[auto_1fr_auto]">
                 <span class="w-14 rounded border px-1.5 text-center text-[11px]" :class="ruleColor[r.kind as keyof typeof ruleColor]">{{ r.kind }}</span>
-                <span class="min-w-0 flex-1 break-all text-cream">{{ r.pattern }}</span>
-                <span class="text-[11px] text-muted">{{ r.scope }}</span>
+                <span class="min-w-0 break-words text-cream">{{ r.pattern }}</span>
+                <span class="col-start-2 text-[11px] text-muted sm:col-start-auto">{{ r.scope }}</span>
               </li>
             </ul>
           </div>
@@ -200,8 +200,8 @@ const year = new Date().getFullYear();
       </section>
 
       <!-- Tools + client -->
-      <section class="mx-auto grid max-w-6xl gap-6 px-4 py-20 sm:px-6 lg:grid-cols-2">
-        <div class="rounded-2xl border border-line bg-panel p-6">
+      <section class="mx-auto grid max-w-6xl gap-4 px-4 py-14 sm:gap-6 sm:px-6 sm:py-20 lg:grid-cols-2">
+        <div class="rounded-2xl border border-line bg-panel p-5 sm:p-6">
           <h2 class="text-2xl font-semibold tracking-tight">{{ t.tools.title }}</h2>
           <p class="mt-2 text-sm text-muted">{{ t.tools.lead }}</p>
           <h3 class="mt-6 flex items-center gap-2 text-sm font-medium"><Eye class="size-4 text-ok" /> {{ t.tools.read }}</h3>
@@ -213,7 +213,7 @@ const year = new Date().getFullYear();
             <code v-for="n in writeTools" :key="n" class="rounded-md border border-warn/30 bg-warn/5 px-2 py-1 font-mono text-xs text-[#f1d39a]">{{ n }}</code>
           </div>
         </div>
-        <div class="rounded-2xl border border-line bg-panel p-6">
+        <div class="rounded-2xl border border-line bg-panel p-5 sm:p-6">
           <h2 class="text-2xl font-semibold tracking-tight">{{ t.client.title }}</h2>
           <p class="mt-2 text-sm text-muted">{{ t.client.lead }}</p>
           <ul class="mt-6 space-y-3">
@@ -226,13 +226,13 @@ const year = new Date().getFullYear();
 
       <!-- Install -->
       <section id="install" class="border-y border-line bg-panel/40">
-        <div class="mx-auto max-w-4xl px-4 py-20 sm:px-6">
+        <div class="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20">
           <div class="text-center">
-            <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">{{ t.install.title }}</h2>
+            <h2 class="text-[1.75rem] leading-tight font-semibold tracking-tight sm:text-4xl">{{ t.install.title }}</h2>
             <p class="mt-3 text-muted">{{ t.install.lead }}</p>
           </div>
 
-          <div class="mx-auto mt-10 flex w-fit rounded-xl border border-line bg-panel p-1 text-sm font-medium" role="tablist">
+          <div class="mx-auto mt-8 flex w-fit rounded-xl sm:mt-10 border border-line bg-panel p-1 text-sm font-medium" role="tablist">
             <button v-for="o in ['mac', 'win'] as Os[]" :key="o" type="button" role="tab" :aria-selected="os === o" class="flex items-center gap-2 rounded-lg px-4 py-2 transition" :class="os === o ? 'bg-panel-2 text-white' : 'text-muted hover:text-white'" @click="os = o">
               <Apple v-if="o === 'mac'" class="size-4" />
               <Monitor v-else class="size-4" />
@@ -262,10 +262,10 @@ const year = new Date().getFullYear();
             <div class="rounded-xl border border-line bg-panel p-5">
               <h3 class="font-medium">{{ t.install.manualTitle }}<span v-if="rel.version.value" class="ml-2 font-mono text-xs text-muted">v{{ rel.version.value }}</span></h3>
               <p class="mt-1 text-sm text-muted">{{ t.install.manualText }}</p>
-              <div class="mt-4 flex flex-wrap gap-2">
-                <a :href="rel.mac.value" class="flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium transition" :class="os === 'mac' ? 'border-brand bg-brand text-white hover:bg-brand/90' : 'border-line hover:border-brand/60'"><Download class="size-4" /> {{ t.install.dmg }}</a>
-                <a :href="rel.win.value" class="flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium transition" :class="os === 'win' ? 'border-brand bg-brand text-white hover:bg-brand/90' : 'border-line hover:border-brand/60'"><Download class="size-4" /> {{ t.install.exe }}</a>
-                <a :href="rel.msi.value" class="flex items-center gap-2 rounded-lg border border-line px-3.5 py-2 text-sm font-medium transition hover:border-brand/60"><Download class="size-4" /> {{ t.install.msi }}</a>
+              <div class="mt-4 grid gap-2 sm:flex sm:flex-wrap">
+                <a :href="rel.mac.value" class="flex items-center justify-center gap-2 rounded-lg border px-3.5 py-2.5 text-sm font-medium transition sm:py-2" :class="os === 'mac' ? 'border-brand bg-brand text-white hover:bg-brand/90' : 'border-line hover:border-brand/60'"><Download class="size-4" /> {{ t.install.dmg }}</a>
+                <a :href="rel.win.value" class="flex items-center justify-center gap-2 rounded-lg border px-3.5 py-2.5 text-sm font-medium transition sm:py-2" :class="os === 'win' ? 'border-brand bg-brand text-white hover:bg-brand/90' : 'border-line hover:border-brand/60'"><Download class="size-4" /> {{ t.install.exe }}</a>
+                <a :href="rel.msi.value" class="flex items-center justify-center gap-2 rounded-lg border border-line px-3.5 py-2.5 text-sm font-medium transition hover:border-brand/60 sm:py-2"><Download class="size-4" /> {{ t.install.msi }}</a>
               </div>
             </div>
 
@@ -282,13 +282,13 @@ const year = new Date().getFullYear();
       </section>
 
       <!-- Agents -->
-      <section id="agents" class="mx-auto max-w-4xl px-4 py-20 sm:px-6">
+      <section id="agents" class="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20">
         <div class="text-center">
-          <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">{{ t.agents.title }}</h2>
+          <h2 class="text-[1.75rem] leading-tight font-semibold tracking-tight sm:text-4xl">{{ t.agents.title }}</h2>
           <p class="mx-auto mt-3 max-w-2xl text-muted">{{ t.agents.lead }}</p>
         </div>
-        <div class="mt-10 flex flex-wrap justify-center gap-1 rounded-xl border border-line bg-panel p-1 text-sm font-medium sm:mx-auto sm:w-fit" role="tablist">
-          <button v-for="a in (['code', 'desktop', 'cursor'] as const)" :key="a" type="button" role="tab" :aria-selected="agentTab === a" class="rounded-lg px-4 py-2 transition" :class="agentTab === a ? 'bg-panel-2 text-white' : 'text-muted hover:text-white'" @click="agentTab = a">
+        <div class="mt-8 grid grid-cols-3 gap-1 rounded-xl border border-line bg-panel p-1 text-xs font-medium sm:mx-auto sm:mt-10 sm:flex sm:w-fit sm:text-sm" role="tablist">
+          <button v-for="a in (['code', 'desktop', 'cursor'] as const)" :key="a" type="button" role="tab" :aria-selected="agentTab === a" class="rounded-lg px-2 py-2 transition sm:px-4" :class="agentTab === a ? 'bg-panel-2 text-white' : 'text-muted hover:text-white'" @click="agentTab = a">
             {{ a === 'code' ? t.agents.claudeCode : a === 'desktop' ? t.agents.claudeDesktop : t.agents.cursor }}
           </button>
         </div>
@@ -310,8 +310,8 @@ const year = new Date().getFullYear();
       </section>
 
       <!-- FAQ -->
-      <section id="faq" class="mx-auto max-w-3xl px-4 pb-24 sm:px-6">
-        <h2 class="text-center text-3xl font-semibold tracking-tight sm:text-4xl">{{ t.faq.title }}</h2>
+      <section id="faq" class="mx-auto max-w-3xl px-4 pb-16 sm:px-6 sm:pb-24">
+        <h2 class="text-center text-[1.75rem] leading-tight font-semibold tracking-tight sm:text-4xl">{{ t.faq.title }}</h2>
         <div class="mt-10 divide-y divide-line rounded-2xl border border-line bg-panel">
           <div v-for="(f, i) in t.faq.items" :key="f.q">
             <button type="button" class="flex w-full items-center gap-3 px-5 py-4 text-left font-medium" :aria-expanded="openFaq === i" @click="openFaq = openFaq === i ? null : i">
