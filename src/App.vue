@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { Activity, Apple, Bot, CheckCircle2, ChevronDown, Download, Eye, Hand, KeyRound, Menu, Monitor, PencilLine, Power, Server, ShieldCheck, SlidersHorizontal, Wrench, X } from 'lucide-vue-next';
+import { Activity, Apple, CheckCircle2, ChevronDown, Download, Eye, Hand, KeyRound, Menu, Monitor, PencilLine, Power, Server, ShieldCheck, SlidersHorizontal, Wrench, X } from 'lucide-vue-next';
 import { locale, t, type Locale } from './i18n';
 import { cmd, links } from './config';
 import { detectOs, useRelease, type Os } from './useRelease';
 import CopyBox from './components/CopyBox.vue';
+import Shot from './components/Shot.vue';
+import Lightbox from './components/Lightbox.vue';
 
 const rel = useRelease();
 const os = ref<Os>(detectOs());
@@ -22,7 +24,6 @@ const agentTab = ref<'code' | 'desktop' | 'cursor'>('code');
 const icons = { key: KeyRound, levels: SlidersHorizontal, hand: Hand, edit: PencilLine, activity: Activity, power: Power };
 const readTools = ['list_hosts', 'system_overview', 'disk_usage', 'processes', 'service_status', 'read_logs', 'read_file', 'network', 'http_check', 'docker_ps', 'docker_logs'];
 const writeTools = ['run_command', 'write_file', 'upload_file', 'restart_service', 'docker_restart'];
-const ruleColor = { allow: 'text-ok border-ok/30 bg-ok/10', ask: 'text-warn border-warn/30 bg-warn/10', deny: 'text-bad border-bad/30 bg-bad/10' } as const;
 
 const nav = computed(() => [
   { href: '#how', label: t.value.nav.how },
@@ -101,42 +102,8 @@ const year = new Date().getFullYear();
             <CopyBox v-else :text="cmd.win" prompt="PS>" />
           </div>
 
-          <!-- Approval mockup -->
-          <div class="mx-auto mt-10 max-w-4xl overflow-hidden sm:mt-14 rounded-2xl border border-line bg-panel text-left shadow-2xl shadow-black/50">
-            <div class="flex items-center gap-2 border-b border-line bg-panel-2 px-4 py-2.5">
-              <span class="size-3 rounded-full bg-[#ff5f57]" /><span class="size-3 rounded-full bg-[#febc2e]" /><span class="size-3 rounded-full bg-[#28c840]" />
-              <span class="ml-3 text-xs text-muted">Termly — web-prod</span>
-            </div>
-            <div class="grid md:grid-cols-[1.25fr_1fr]">
-              <div class="border-line bg-[#0f1013] p-4 font-mono text-[12.5px] leading-relaxed text-[#cfcbc3] md:border-r">
-                <p><span class="text-ok">deploy@web-prod</span>:<span class="text-sky-400">~</span>$ curl -sI https://shop.example | head -1</p>
-                <p>HTTP/2 502</p>
-                <p><span class="text-ok">deploy@web-prod</span>:<span class="text-sky-400">~</span>$ journalctl -u php8.3-fpm -n 2</p>
-                <p class="text-warn">WARNING: [pool www] server reached pm.max_children</p>
-                <p class="text-warn">WARNING: [pool www] seems busy, spawning 32 children</p>
-                <p><span class="text-ok">deploy@web-prod</span>:<span class="text-sky-400">~</span>$ <span class="cursor-blink inline-block h-4 w-2 translate-y-0.5 bg-[#cfcbc3]" /></p>
-              </div>
-              <div class="space-y-3 p-4">
-                <div class="flex items-center gap-2 text-sm font-medium">
-                  <span class="flex size-7 items-center justify-center rounded-lg bg-brand/15 text-brand"><Bot class="size-4" /></span>
-                  {{ t.demo.agent }}
-                </div>
-                <dl class="space-y-2 text-xs">
-                  <div class="flex gap-2"><dt class="w-14 shrink-0 text-muted">{{ t.demo.host }}</dt><dd class="flex items-center gap-2 font-mono">web-prod <span class="rounded border border-warn/30 bg-warn/10 px-1.5 text-[10px] text-warn">{{ t.demo.level }}</span></dd></div>
-                  <div class="flex gap-2"><dt class="w-14 shrink-0 text-muted">{{ t.demo.reason }}</dt><dd>{{ t.demo.reasonText }}</dd></div>
-                </dl>
-                <pre class="overflow-x-auto rounded-lg border border-line bg-bg p-2.5 font-mono text-[12px] text-cream">sudo systemctl restart php8.3-fpm</pre>
-                <div class="flex justify-end gap-2 text-xs font-medium">
-                  <span class="rounded-lg border border-line px-3 py-1.5 text-muted">{{ t.demo.deny }}</span>
-                  <span class="rounded-lg border border-line px-3 py-1.5 text-muted">{{ t.demo.edit }}</span>
-                  <span class="rounded-lg bg-brand px-3 py-1.5 text-white">{{ t.demo.approve }}</span>
-                </div>
-              </div>
-            </div>
-            <div class="flex items-center gap-3 border-t border-line bg-panel-2 px-4 py-1.5 font-mono text-[11px] text-muted">
-              <span class="flex items-center gap-1.5"><span class="size-1.5 rounded-full bg-ok" /> MCP 127.0.0.1:47821</span>
-              <span class="hidden sm:inline">· {{ t.demo.activity }}: system_overview ✓ read_logs ✓ run_command …</span>
-            </div>
+          <div class="mx-auto mt-10 max-w-5xl text-left sm:mt-14">
+            <Shot src="/screens/activity.webp" :alt="t.shots.activity" :caption="t.shots.activity" eager />
           </div>
 
           <dl class="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
@@ -183,18 +150,14 @@ const year = new Date().getFullYear();
               <p class="mt-2 text-sm leading-relaxed text-muted">{{ f.text }}</p>
             </article>
           </div>
-          <div class="mt-4 grid items-center gap-6 rounded-2xl border border-line bg-panel p-5 sm:mt-6 sm:gap-8 sm:p-6 lg:grid-cols-2">
+          <div class="mx-auto mt-10 max-w-5xl sm:mt-14">
+            <Shot src="/screens/approve.webp" :alt="t.shots.approve" :caption="t.shots.approve" />
+          </div>
+          <div class="mt-4 rounded-2xl border border-line bg-panel p-5 sm:mt-6 sm:p-6">
             <div>
               <h3 class="font-semibold">{{ t.safety.rulesTitle }}</h3>
               <p class="mt-2 text-sm leading-relaxed text-muted">{{ t.safety.rulesText }}</p>
             </div>
-            <ul class="space-y-2 font-mono text-[12.5px]">
-              <li v-for="r in t.safety.rules" :key="r.pattern" class="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 rounded-lg border border-line bg-bg px-3 py-2 sm:grid-cols-[auto_1fr_auto]">
-                <span class="w-14 rounded border px-1.5 text-center text-[11px]" :class="ruleColor[r.kind as keyof typeof ruleColor]">{{ r.kind }}</span>
-                <span class="min-w-0 break-words text-cream">{{ r.pattern }}</span>
-                <span class="col-start-2 text-[11px] text-muted sm:col-start-auto">{{ r.scope }}</span>
-              </li>
-            </ul>
           </div>
         </div>
       </section>
@@ -287,6 +250,9 @@ const year = new Date().getFullYear();
           <h2 class="text-[1.75rem] leading-tight font-semibold tracking-tight sm:text-4xl">{{ t.agents.title }}</h2>
           <p class="mx-auto mt-3 max-w-2xl text-muted">{{ t.agents.lead }}</p>
         </div>
+        <div class="mt-8 sm:mt-10">
+          <Shot src="/screens/agents.webp" :alt="t.shots.agents" :caption="t.shots.agents" />
+        </div>
         <div class="mt-8 grid grid-cols-3 gap-1 rounded-xl border border-line bg-panel p-1 text-xs font-medium sm:mx-auto sm:mt-10 sm:flex sm:w-fit sm:text-sm" role="tablist">
           <button v-for="a in (['code', 'desktop', 'cursor'] as const)" :key="a" type="button" role="tab" :aria-selected="agentTab === a" class="rounded-lg px-2 py-2 transition sm:px-4" :class="agentTab === a ? 'bg-panel-2 text-white' : 'text-muted hover:text-white'" @click="agentTab = a">
             {{ a === 'code' ? t.agents.claudeCode : a === 'desktop' ? t.agents.claudeDesktop : t.agents.cursor }}
@@ -338,5 +304,6 @@ const year = new Date().getFullYear();
         </nav>
       </div>
     </footer>
+    <Lightbox />
   </div>
 </template>

@@ -17,16 +17,10 @@ const en = {
     github: 'Source on GitHub',
     orInstall: 'or install from the terminal:',
   },
-  demo: {
-    agent: 'Claude Code wants to run a command',
-    host: 'Host',
-    reason: 'Reason',
-    reasonText: 'nginx returns 502; the PHP-FPM pool is out of workers.',
-    level: 'ask',
-    deny: 'Deny',
-    edit: 'Edit',
-    approve: 'Approve',
-    activity: 'AI activity',
+  shots: {
+    activity: 'Terminal on web-prod with the live AI activity panel',
+    approve: 'An agent asks to restart a service: you see the reason and can edit the command',
+    agents: 'Each agent gets its own token, with copy-ready setup',
   },
   stats: [
     { value: '0', label: 'secrets the agent sees' },
@@ -57,11 +51,6 @@ const en = {
     ],
     rulesTitle: 'Rules for the details',
     rulesText: 'Refine access per host, per tag or everywhere: allow, always ask or deny for a command or path pattern. The most specific rule wins. Allow rules never match chained commands (a; b, $(…), pipes), blocked commands stay blocked, read-only hosts stay read-only. Reading files that may hold secrets and uploading files from your computer always ask.',
-    rules: [
-      { kind: 'allow', pattern: 'docker compose * restart', scope: 'tag: web' },
-      { kind: 'ask', pattern: '/etc/nginx/*', scope: 'all hosts' },
-      { kind: 'deny', pattern: 'systemctl stop postgresql', scope: 'host: db-prod' },
-    ],
   },
   tools: {
     title: 'What an agent can do',
@@ -152,16 +141,10 @@ const uz: Messages = {
     github: 'GitHubʼdagi kodi',
     orInstall: 'yoki terminal orqali oʻrnating:',
   },
-  demo: {
-    agent: 'Claude Code buyruq bajarmoqchi',
-    host: 'Server',
-    reason: 'Sabab',
-    reasonText: 'nginx 502 qaytaryapti; PHP-FPM workerlari tugagan.',
-    level: 'ask',
-    deny: 'Rad etish',
-    edit: 'Tahrirlash',
-    approve: 'Ruxsat berish',
-    activity: 'AI faoliyati',
+  shots: {
+    activity: 'web-prod terminali va jonli AI faoliyati paneli',
+    approve: 'Agent servisni qayta ishga tushirmoqchi: sababini koʻrasiz, buyruqni tahrirlashingiz mumkin',
+    agents: 'Har bir agentning oʻz tokeni va tayyor sozlamasi bor',
   },
   stats: [
     { value: '0', label: 'agent koʻradigan sir' },
@@ -192,11 +175,6 @@ const uz: Messages = {
     ],
     rulesTitle: 'Nozik sozlash uchun qoidalar',
     rulesText: 'Ruxsatni server, teg yoki hamma joy uchun aniqlashtiring: buyruq yoki yoʻl namunasi uchun allow, always ask yoki deny. Eng aniq qoida yutadi. Allow qoidalari zanjirli buyruqlarga (a; b, $(…), pipe) mos kelmaydi, bloklangan buyruqlar bloklangan, read-only serverlar read-only qoladi. Sir saqlashi mumkin boʻlgan fayllarni oʻqish va kompyuteringizdan fayl yuklash doim soʻraydi.',
-    rules: [
-      { kind: 'allow', pattern: 'docker compose * restart', scope: 'teg: web' },
-      { kind: 'ask', pattern: '/etc/nginx/*', scope: 'hamma server' },
-      { kind: 'deny', pattern: 'systemctl stop postgresql', scope: 'server: db-prod' },
-    ],
   },
   tools: {
     title: 'Agent nimalar qila oladi',
