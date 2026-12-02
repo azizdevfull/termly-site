@@ -120,10 +120,6 @@ const en = {
     cursorText: 'Any client with streamable HTTP: the URL plus the Authorization header.',
     last: 'Finally, give each host an access level in its settings: read-only, ask or auto.',
   },
-  dev: {
-    title: 'Build from source',
-    text: 'Requirements: Rust (stable), Node.js 22+ and the Tauri prerequisites for your OS.',
-  },
   faq: {
     title: 'Questions',
     items: [
@@ -258,10 +254,6 @@ const uz: Messages = {
     cursor: 'Cursor va boshqalar',
     cursorText: 'Streamable HTTP qoʻllaydigan har qanday klient: URL va Authorization header.',
     last: 'Oxirida har bir serverga sozlamalarida daraja bering: read-only, ask yoki auto.',
-  },
-  dev: {
-    title: 'Manba koddan yigʻish',
-    text: 'Talablar: Rust (stable), Node.js 22+ va OS uchun Tauri talablari.',
   },
   faq: {
     title: 'Savollar',

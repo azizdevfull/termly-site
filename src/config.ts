@@ -33,8 +33,4 @@ export const cmd = {
     }
   }
 }`,
-  dev: `git clone https://github.com/azizdevfull/termly
-cd termly/app
-npm install
-npm run tauri dev`,
 };

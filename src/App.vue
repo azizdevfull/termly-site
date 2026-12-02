@@ -306,12 +306,6 @@ const setLocale = (l: Locale) => (locale.value = l);
           </template>
           <p class="flex items-center gap-2 pt-2 text-sm text-muted"><Server class="size-4 shrink-0 text-brand" /> {{ t.agents.last }}</p>
         </div>
-
-        <div class="mt-14 rounded-2xl border border-line bg-panel p-6">
-          <h3 class="font-semibold">{{ t.dev.title }}</h3>
-          <p class="mt-1 mb-4 text-sm text-muted">{{ t.dev.text }}</p>
-          <CopyBox :text="cmd.dev" block />
-        </div>
       </section>
 
       <!-- FAQ -->
