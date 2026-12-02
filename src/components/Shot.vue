@@ -1,10 +1,15 @@
 <script setup lang="ts">
-import { watchEffect } from 'vue';
+import { watch } from 'vue';
 import { Maximize2 } from 'lucide-vue-next';
 import { open, register } from '../lightbox';
 
 const props = defineProps<{ src: string; alt: string; caption?: string; eager?: boolean }>();
-watchEffect(() => register({ src: props.src, alt: props.alt }));
+// `watch` (not watchEffect): register() reads the list it writes, which would loop forever.
+watch(
+  () => [props.src, props.alt] as const,
+  ([src, alt]) => register({ src, alt }),
+  { immediate: true },
+);
 </script>
 
 <template>
