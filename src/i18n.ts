@@ -32,7 +32,7 @@ const en = {
     { value: '0', label: 'secrets the agent sees' },
     { value: 'Rust', label: 'native core' },
     { value: '127.0.0.1', label: 'gateway only' },
-    { value: 'Apache-2.0', label: 'license' },
+    { value: 'Win + macOS', label: 'platforms' },
   ],
   how: {
     title: 'How it works',
@@ -123,7 +123,7 @@ const en = {
   faq: {
     title: 'Questions',
     items: [
-      { q: 'Is it free?', a: 'Yes. Termly is open source under the Apache-2.0 license. No account is needed.' },
+      { q: 'Is it free?', a: 'Yes. Termly is free and open source. No account is needed.' },
       { q: 'Does the agent get my SSH keys or passwords?', a: 'No. Agents see host aliases, tags and access levels only. Secrets stay in the OS keychain (Windows Credential Manager or macOS Keychain) and Termly makes the SSH connection itself.' },
       { q: 'Can other programs or computers use the gateway?', a: 'The gateway listens on 127.0.0.1 only, and every agent needs its own bearer token. You can turn an agent off, give it a new token, or turn all access off at once.' },
       { q: 'Which agents work with Termly?', a: 'Any MCP client: Claude Code, Claude Desktop, Cursor, VS Code and others that support streamable HTTP or stdio.' },
@@ -132,7 +132,7 @@ const en = {
       { q: 'Linux?', a: 'Windows and macOS for now. The code builds on Linux for development.' },
     ],
   },
-  footer: { made: 'Made in Uzbekistan by', issues: 'Report an issue', roadmap: 'Roadmap', security: 'Security', license: 'Apache-2.0' },
+  footer: { issues: 'Report an issue', roadmap: 'Roadmap', security: 'Security' },
 };
 
 type Messages = typeof en;
@@ -167,7 +167,7 @@ const uz: Messages = {
     { value: '0', label: 'agent koʻradigan sir' },
     { value: 'Rust', label: 'tezkor yadro' },
     { value: '127.0.0.1', label: 'faqat lokal gateway' },
-    { value: 'Apache-2.0', label: 'litsenziya' },
+    { value: 'Win + macOS', label: 'platformalar' },
   ],
   how: {
     title: 'Qanday ishlaydi',
@@ -258,7 +258,7 @@ const uz: Messages = {
   faq: {
     title: 'Savollar',
     items: [
-      { q: 'Bepulmi?', a: 'Ha. Termly Apache-2.0 litsenziyasi ostidagi ochiq kodli dastur. Akkaunt kerak emas.' },
+      { q: 'Bepulmi?', a: 'Ha. Termly bepul va ochiq kodli. Akkaunt kerak emas.' },
       { q: 'Agent SSH kalit yoki parollarimni oladimi?', a: 'Yoʻq. Agent faqat server aliaslari, teglar va ruxsat darajalarini koʻradi. Sirlar OS keychainʼda (Windows Credential Manager yoki macOS Keychain) qoladi, SSH ulanishni Termlyʼning oʻzi qiladi.' },
       { q: 'Boshqa dasturlar yoki kompyuterlar gatewayʼdan foydalana oladimi?', a: 'Gateway faqat 127.0.0.1 da tinglaydi va har bir agentga oʻz bearer tokeni kerak. Agentni oʻchirish, yangi token berish yoki hamma ruxsatni birdan oʻchirish mumkin.' },
       { q: 'Qaysi agentlar ishlaydi?', a: 'Har qanday MCP klient: Claude Code, Claude Desktop, Cursor, VS Code va streamable HTTP yoki stdio qoʻllaydigan boshqalar.' },
@@ -267,7 +267,7 @@ const uz: Messages = {
       { q: 'Linux?', a: 'Hozircha Windows va macOS. Kod ishlab chiqish uchun Linuxda ham yigʻiladi.' },
     ],
   },
-  footer: { made: 'Oʻzbekistonda yaratildi:', issues: 'Muammo haqida xabar', roadmap: 'Yoʻl xaritasi', security: 'Xavfsizlik', license: 'Apache-2.0' },
+  footer: { issues: 'Muammo haqida xabar', roadmap: 'Yoʻl xaritasi', security: 'Xavfsizlik' },
 };
 
 const messages: Record<Locale, Messages> = { en, uz };

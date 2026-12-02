@@ -32,6 +32,7 @@ const nav = computed(() => [
   { href: '#faq', label: t.value.nav.faq },
 ]);
 const setLocale = (l: Locale) => (locale.value = l);
+const year = new Date().getFullYear();
 </script>
 
 <template>
@@ -327,14 +328,13 @@ const setLocale = (l: Locale) => (locale.value = l);
       <div class="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-8 text-sm text-muted sm:flex-row sm:px-6">
         <span class="flex items-center gap-2">
           <img src="/icon.svg" alt="" width="20" height="20" class="size-5 rounded" />
-          {{ t.footer.made }} <a :href="links.author" class="text-[#dcd9d2] hover:text-white">Azizbek Isroilov</a>
+          © {{ year }} Termly · <a :href="links.author" class="text-[#dcd9d2] hover:text-white">Azizbek Isroilov</a>
         </span>
         <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:ml-auto">
           <a :href="links.repo" class="hover:text-white">GitHub</a>
           <a :href="links.roadmap" class="hover:text-white">{{ t.footer.roadmap }}</a>
           <a :href="links.security" class="hover:text-white">{{ t.footer.security }}</a>
           <a :href="links.issues" class="hover:text-white">{{ t.footer.issues }}</a>
-          <span>{{ t.footer.license }}</span>
         </nav>
       </div>
     </footer>
