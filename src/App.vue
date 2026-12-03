@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { Activity, Apple, CheckCircle2, ChevronDown, Download, Eye, Hand, KeyRound, Menu, Monitor, PencilLine, Power, Server, ShieldCheck, SlidersHorizontal, Wrench, X } from 'lucide-vue-next';
+import { Activity, Apple, ArrowRight, CheckCircle2, ChevronDown, Download, Eye, Hand, KeyRound, Menu, Monitor, PencilLine, Power, Server, ShieldCheck, Sparkles, Terminal, SlidersHorizontal, Wrench, X } from 'lucide-vue-next';
 import { locale, t, type Locale } from './i18n';
 import { cmd, links } from './config';
 import { detectOs, useRelease, type Os } from './useRelease';
@@ -77,9 +77,15 @@ const year = new Date().getFullYear();
         <div class="grid-bg pointer-events-none absolute inset-0" />
         <div class="pointer-events-none absolute -top-48 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-brand/15 blur-[120px]" />
         <div class="relative mx-auto max-w-6xl px-4 pt-12 pb-10 text-center sm:px-6 sm:pt-24 sm:pb-12">
-          <span class="inline-flex items-center gap-2 rounded-full border border-line bg-panel/80 px-3 py-1 text-xs text-muted">
-            <span class="size-1.5 rounded-full bg-ok" /> {{ t.hero.badge }}
-          </span>
+          <div class="flex flex-col items-center gap-2">
+            <a href="#root" class="group inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-3 py-1 text-xs font-medium text-brand-2 transition hover:border-brand/70">
+              <Sparkles class="size-3.5" /> {{ t.hero.newBadge }}
+              <ArrowRight class="size-3.5 transition group-hover:translate-x-0.5" />
+            </a>
+            <span class="inline-flex items-center gap-2 rounded-full border border-line bg-panel/80 px-3 py-1 text-xs text-muted">
+              <span class="size-1.5 rounded-full bg-ok" /> {{ t.hero.badge }}
+            </span>
+          </div>
           <h1 class="mx-auto mt-6 max-w-3xl text-[2.15rem] leading-tight font-semibold tracking-tight text-balance sm:text-6xl">
             {{ t.hero.title1 }}<br />
             <span class="bg-gradient-to-r from-brand to-brand-2 bg-clip-text text-transparent">{{ t.hero.title2 }}</span>
@@ -150,9 +156,6 @@ const year = new Date().getFullYear();
               <p class="mt-2 text-sm leading-relaxed text-muted">{{ f.text }}</p>
             </article>
           </div>
-          <div class="mx-auto mt-10 max-w-5xl sm:mt-14">
-            <Shot src="/screens/approve.webp" :alt="t.shots.approve" :caption="t.shots.approve" />
-          </div>
           <div class="mt-4 rounded-2xl border border-line bg-panel p-5 sm:mt-6 sm:p-6">
             <div>
               <h3 class="font-semibold">{{ t.safety.rulesTitle }}</h3>
@@ -162,8 +165,32 @@ const year = new Date().getFullYear();
         </div>
       </section>
 
+      <!-- Root through sudo -->
+      <section id="root" class="mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1fr_1.2fr] lg:gap-12">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/10 px-3 py-1 text-xs font-medium text-brand-2">
+            <Sparkles class="size-3.5" /> {{ t.root.eyebrow }}
+          </span>
+          <h2 class="mt-5 text-[1.75rem] leading-tight font-semibold tracking-tight text-balance sm:text-4xl">{{ t.root.title }}</h2>
+          <p class="mt-4 leading-relaxed text-muted">{{ t.root.lead }}</p>
+          <h3 class="mt-7 flex items-center gap-2 text-sm font-medium"><Terminal class="size-4 text-brand" /> {{ t.root.modesTitle }}</h3>
+          <ul class="mt-3 grid gap-2 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+            <li v-for="m in t.root.modes" :key="m.name" class="rounded-xl border border-line bg-panel p-3">
+              <p class="font-mono text-[13px] text-cream">{{ m.name }}</p>
+              <p class="mt-1 text-xs leading-relaxed text-muted">{{ m.text }}</p>
+            </li>
+          </ul>
+          <ul class="mt-6 space-y-3">
+            <li v-for="p in t.root.points" :key="p" class="flex gap-3 text-sm leading-relaxed">
+              <CheckCircle2 class="mt-0.5 size-4 shrink-0 text-ok" /> {{ p }}
+            </li>
+          </ul>
+        </div>
+        <Shot src="/screens/approve.webp" :alt="t.shots.approve" :caption="t.shots.approve" :width="1344" :height="770" />
+      </section>
+
       <!-- Tools + client -->
-      <section class="mx-auto grid max-w-6xl gap-4 px-4 py-14 sm:gap-6 sm:px-6 sm:py-20 lg:grid-cols-2">
+      <section class="mx-auto grid max-w-6xl gap-4 px-4 pb-14 sm:gap-6 sm:px-6 sm:pb-20 lg:grid-cols-2">
         <div class="rounded-2xl border border-line bg-panel p-5 sm:p-6">
           <h2 class="text-2xl font-semibold tracking-tight">{{ t.tools.title }}</h2>
           <p class="mt-2 text-sm text-muted">{{ t.tools.lead }}</p>

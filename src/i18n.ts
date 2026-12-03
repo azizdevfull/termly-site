@@ -16,10 +16,11 @@ const en = {
     other: 'Other platforms',
     github: 'Source on GitHub',
     orInstall: 'or install from the terminal:',
+    newBadge: 'New in 0.8: root commands through sudo',
   },
   shots: {
     activity: 'Terminal on web-prod with the live AI activity panel',
-    approve: 'An agent asks to restart a service: you see the reason and can edit the command',
+    approve: 'An agent asks to restart a service as root: you see the reason and can edit the command',
     agents: 'Each agent gets its own token, with copy-ready setup',
   },
   stats: [
@@ -51,6 +52,22 @@ const en = {
     ],
     rulesTitle: 'Rules for the details',
     rulesText: 'Refine access per host, per tag or everywhere: allow, always ask or deny for a command or path pattern. The most specific rule wins. Allow rules never match chained commands (a; b, $(…), pipes), blocked commands stay blocked, read-only hosts stay read-only. Reading files that may hold secrets and uploading files from your computer always ask.',
+  },
+  root: {
+    eyebrow: 'New in 0.8',
+    title: 'Root commands, without handing over root',
+    lead: 'Most servers are reached as a regular user. Agents can now still do admin work: run commands and read, write or upload files as root through sudo. The Docker and service tools use sudo by themselves.',
+    modesTitle: 'Where sudo gets its password, set per host',
+    modes: [
+      { name: 'No password', text: 'Only where sudoers allows NOPASSWD.' },
+      { name: 'Login password', text: 'The password you log in with, on password logins.' },
+      { name: 'Sudo password', text: 'A separate password, kept in the OS keychain.' },
+    ],
+    points: [
+      'Agents never see the password: Termly hands it to sudo itself.',
+      'Every change asked for as root waits for your approval, marked “as root”.',
+      'Hosts where you log in as root need nothing extra.',
+    ],
   },
   tools: {
     title: 'What an agent can do',
@@ -115,6 +132,7 @@ const en = {
       { q: 'Is it free?', a: 'Yes. Termly is free and open source. No account is needed.' },
       { q: 'Does the agent get my SSH keys or passwords?', a: 'No. Agents see host aliases, tags and access levels only. Secrets stay in the OS keychain (Windows Credential Manager or macOS Keychain) and Termly makes the SSH connection itself.' },
       { q: 'Can other programs or computers use the gateway?', a: 'The gateway listens on 127.0.0.1 only, and every agent needs its own bearer token. You can turn an agent off, give it a new token, or turn all access off at once.' },
+      { q: 'Can agents run commands as root?', a: 'Yes, since 0.8. Where you log in as a regular user, agents run commands and file tools through sudo. The host settings say where sudo gets its password; the agent never sees it, and every change as root needs your approval.' },
       { q: 'Which agents work with Termly?', a: 'Any MCP client: Claude Code, Claude Desktop, Cursor, VS Code and others that support streamable HTTP or stdio.' },
       { q: 'Does Termly send my data anywhere?', a: 'No. Hosts, logs and rules live on your computer. Termly connects to your servers and to GitHub to check for updates.' },
       { q: 'What about prompt injection from server output?', a: 'Tool output is marked as untrusted for the agent, and risky follow-up actions always go through your approval.' },
@@ -140,10 +158,11 @@ const uz: Messages = {
     other: 'Boshqa platformalar',
     github: 'GitHubʼdagi kodi',
     orInstall: 'yoki terminal orqali oʻrnating:',
+    newBadge: '0.8 da yangi: sudo orqali root buyruqlar',
   },
   shots: {
     activity: 'web-prod terminali va jonli AI faoliyati paneli',
-    approve: 'Agent servisni qayta ishga tushirmoqchi: sababini koʻrasiz, buyruqni tahrirlashingiz mumkin',
+    approve: 'Agent servisni root sifatida qayta ishga tushirmoqchi: sababini koʻrasiz, buyruqni tahrirlashingiz mumkin',
     agents: 'Har bir agentning oʻz tokeni va tayyor sozlamasi bor',
   },
   stats: [
@@ -175,6 +194,22 @@ const uz: Messages = {
     ],
     rulesTitle: 'Nozik sozlash uchun qoidalar',
     rulesText: 'Ruxsatni server, teg yoki hamma joy uchun aniqlashtiring: buyruq yoki yoʻl namunasi uchun allow, always ask yoki deny. Eng aniq qoida yutadi. Allow qoidalari zanjirli buyruqlarga (a; b, $(…), pipe) mos kelmaydi, bloklangan buyruqlar bloklangan, read-only serverlar read-only qoladi. Sir saqlashi mumkin boʻlgan fayllarni oʻqish va kompyuteringizdan fayl yuklash doim soʻraydi.',
+  },
+  root: {
+    eyebrow: '0.8 versiyada yangi',
+    title: 'Root buyruqlar — root huquqini topshirmasdan',
+    lead: 'Koʻp serverlarga oddiy foydalanuvchi sifatida kiriladi. Endi agentlar baribir admin ishlarini bajara oladi: sudo orqali root sifatida buyruq ishga tushirish, fayl oʻqish, yozish va yuklash. Docker va servis vositalari sudoʼni oʻzi ishlatadi.',
+    modesTitle: 'sudo parolni qayerdan oladi (har bir server uchun)',
+    modes: [
+      { name: 'No password', text: 'Faqat sudoersʼda NOPASSWD ruxsat berilgan joyda.' },
+      { name: 'Login password', text: 'Kirish paroli — parol bilan kiriladigan serverlarda.' },
+      { name: 'Sudo password', text: 'Alohida parol, OS keychainʼda saqlanadi.' },
+    ],
+    points: [
+      'Agent parolni hech qachon koʻrmaydi: uni sudoʼga Termlyʼning oʻzi uzatadi.',
+      'Root sifatida soʻralgan har bir oʻzgarish «as root» belgisi bilan sizning tasdiqingizni kutadi.',
+      'root bilan kiriladigan serverlarda qoʻshimcha sozlash kerak emas.',
+    ],
   },
   tools: {
     title: 'Agent nimalar qila oladi',
@@ -239,6 +274,7 @@ const uz: Messages = {
       { q: 'Bepulmi?', a: 'Ha. Termly bepul va ochiq kodli. Akkaunt kerak emas.' },
       { q: 'Agent SSH kalit yoki parollarimni oladimi?', a: 'Yoʻq. Agent faqat server aliaslari, teglar va ruxsat darajalarini koʻradi. Sirlar OS keychainʼda (Windows Credential Manager yoki macOS Keychain) qoladi, SSH ulanishni Termlyʼning oʻzi qiladi.' },
       { q: 'Boshqa dasturlar yoki kompyuterlar gatewayʼdan foydalana oladimi?', a: 'Gateway faqat 127.0.0.1 da tinglaydi va har bir agentga oʻz bearer tokeni kerak. Agentni oʻchirish, yangi token berish yoki hamma ruxsatni birdan oʻchirish mumkin.' },
+      { q: 'Agent root sifatida buyruq bajara oladimi?', a: 'Ha, 0.8 versiyadan boshlab. Oddiy foydalanuvchi bilan kiriladigan serverlarda agent buyruq va fayl vositalarini sudo orqali ishlatadi. sudo parolni qayerdan olishi server sozlamalarida belgilanadi; agent uni koʻrmaydi, root sifatidagi har bir oʻzgarish esa sizning tasdiqingizni talab qiladi.' },
       { q: 'Qaysi agentlar ishlaydi?', a: 'Har qanday MCP klient: Claude Code, Claude Desktop, Cursor, VS Code va streamable HTTP yoki stdio qoʻllaydigan boshqalar.' },
       { q: 'Termly maʼlumotlarimni biror joyga yuboradimi?', a: 'Yoʻq. Serverlar, loglar va qoidalar kompyuteringizda saqlanadi. Termly faqat serverlaringizga va yangilanish uchun GitHubʼga ulanadi.' },
       { q: 'Server chiqishidagi prompt injection-chi?', a: 'Vosita natijalari agent uchun ishonchsiz deb belgilanadi, xavfli keyingi amallar esa doim sizning tasdiqingizdan oʻtadi.' },
